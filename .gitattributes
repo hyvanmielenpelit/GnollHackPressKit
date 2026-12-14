@@ -1,0 +1,6 @@
+* text=auto eol=crlf
+*.py text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.zip binary
