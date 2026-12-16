@@ -20,6 +20,9 @@ is published, and its releases carry the ZIP that the press downloads.
 - Every file under `logos/`, `key-art/`, and `screenshots/` is written by
   `tools/build_press_kit.py`. Never edit, replace, or add one by hand: change the tables at
   the top of the script and run it. `tools/README.md` explains the build.
+- Every file under `stream-kit/` is written by `tools/build_stream_kit.py`, which takes the
+  track titles from `Music.md` of the wiki repository. Never edit, replace, or add one by
+  hand: run the script, as `tools/README.md` explains.
 - Screenshots are copied bit for bit. They are never upscaled, cropped, retouched, or
   re-encoded.
 - The lockup (the shield and the game name) is drawn by code in the wiki repository,
@@ -32,6 +35,11 @@ repository by name on the `main` branch, and shows the previews that the script 
 that repository's `uploads/Press Kit/`. When a file here is added, renamed, or removed,
 update the wiki page and its previews in the same round, and follow that repository's
 `wiki_press_kit` skill.
+
+The page `Stream Kit.md` of the wiki links to the files in `stream-kit/` by name in the same
+way, and shows the previews that `tools/build_stream_kit.py` writes into that repository's
+`uploads/Stream Kit/`. When those files change, update that page in the same round, and
+follow that repository's `wiki_stream_kit` skill.
 
 The facts that change (version, ratings, counts) live on the wiki page only. `README.md`
 carries only facts that stay the same from month to month.

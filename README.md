@@ -4,7 +4,8 @@ Logos, key art, and screenshots of [GnollHack](https://gnollhack.com) for press 
 creators.
 
 - **Facts, descriptions, videos, and contact:** [wiki.gnollhack.com/Press Kit](https://wiki.gnollhack.com/Press%20Kit)
-- **Everything in one ZIP:** [GnollHack-Press-Kit.zip](https://github.com/hyvanmielenpelit/GnollHackPressKit/releases/latest/download/GnollHack-Press-Kit.zip)
+- **Music credit images for streams and videos:** [wiki.gnollhack.com/Stream Kit](https://wiki.gnollhack.com/Stream%20Kit)
+- **Logos, key art, and screenshots in one ZIP:** [GnollHack-Press-Kit.zip](https://github.com/hyvanmielenpelit/GnollHackPressKit/releases/latest/download/GnollHack-Press-Kit.zip)
 
 ## About GnollHack
 
@@ -35,15 +36,17 @@ The current version, the store ratings, and the game's figures change, so they a
 | `key-art/` | Key art with the GnollHack logo, at 3840×2160, 1920×1080, and 1080×1080 |
 | `screenshots/` | Screenshots without captions: Windows, macOS, and Linux (1920×1080), the Steam Deck (1280×800), and Android (1080×2400) |
 | `screenshots/store-images/` | The store images for phones and tablets, each with a caption painted over the game |
-| `tools/` | The script that builds the kit |
+| `stream-kit/` | Music credit images for streams and videos, at 3840×2160, 1920×1080, and 1080×1920, each with a transparent and a dark background |
+| `tools/` | The scripts that build the kit and the stream kit |
 
 ## Use of the Materials
 
-You may use the logos, key art, and screenshots free of charge to report on, review, or show
-GnollHack, in any medium, including commercial publications and monetized videos and
-streams. You do not need to ask for permission. You may resize and crop them, but do not
-recolor or distort the logos. The key art contains artwork by Matt Forsyth, licensed to
-Hyvän mielen pelit ry, and may be used only in connection with GnollHack.
+You may use the logos, key art, screenshots, and stream kit images free of charge to report
+on, review, or show GnollHack, in any medium, including commercial publications and
+monetized videos and streams. You do not need to ask for permission. You may resize and crop
+them, but do not recolor or distort the logos, and do not change the text of the stream kit
+images or remove a credit from them. The key art contains artwork by Matt Forsyth, licensed
+to Hyvän mielen pelit ry, and may be used only in connection with GnollHack.
 
 The full terms are in [LICENSE.md](LICENSE.md). The code in `tools/` is under the MIT
 License, which covers no image.

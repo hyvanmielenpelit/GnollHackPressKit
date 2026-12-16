@@ -82,3 +82,52 @@ needed after the assets change:
 ```text
 gh release create v<N> build/GnollHack-Press-Kit.zip --repo hyvanmielenpelit/GnollHackPressKit --title "GnollHack Press Kit" --notes "<what changed>"
 ```
+
+## Building the Stream Kit
+
+`build_stream_kit.py` writes the six music credit images under `stream-kit/` and the four
+previews of the wiki page `Stream Kit.md`. The images are never edited by hand, and they are
+not in the ZIP.
+
+```text
+python tools/build_stream_kit.py [--wiki-repo C:\hmp\GnollHackWiki] [--kit-repo <this repository>]
+    [--chrome "C:\Program Files\Google\Chrome\Application\chrome.exe"] [--force]
+```
+
+The script needs:
+
+- Python 3 with Pillow.
+- Google Chrome, which renders each image from an HTML page.
+- A checkout of `hyvanmielenpelit/GnollHackWiki`, for the track titles in `Music.md`, the
+  fonts in `.gollum/fonts/`, and the previews, which it writes into `uploads/Stream Kit/`.
+- `logos/gnollhack-logo-horizontal.png` and two screenshots of this repository, which
+  `build_press_kit.py` wrote.
+
+It needs no file from outside the two repositories. The script:
+
+1. Reads the tracks by Eric Matyas from "Where Each Track Plays" of `Music.md` and leaves
+   out a track that is not played.
+2. Writes one HTML page per layout (landscape, portrait) and variant (transparent, dark)
+   into `build/stream-kit/`.
+3. Renders the pages with headless Chrome. The 3840×2160 files are the 1920×1080 layout at
+   twice the scale.
+4. Saves the PNG files into `stream-kit/` and the previews into the wiki repository. The
+   previews of the transparent images show the card over a screenshot.
+5. Writes `build/stream-kit/credit.txt`, the credit as plain text, and
+   `build/stream-kit/manifest.json`, and prints each file's pixel size, bytes, and download
+   address.
+
+It fails if the number of his tracks under "Where Each Track Plays" differs from his count
+under "Composer Credits", if a font or the logo does not load, if the content leaves the
+safe area of its frame, if an image has the wrong pixel size or transparency, if a text
+color has too little contrast or a text size is too small, if a preview is over 100 KB, or
+if a file in `stream-kit/` or the preview folder is not one it writes. Without `--force`, it
+stops if any of its output files exists. A rebuild from unchanged sources gives
+byte-identical files on the same machine.
+
+Run it whenever the rows of Eric Matyas in the wiki's `Music.md` change: a track added,
+removed, renamed, or no longer played. Look at every image it wrote. The tables at the top
+of the script set the text of the card, its colors, and the sizes of each layout. A preview
+whose content changed takes the next `version` in `PREVIEWS`, because the wiki caches
+uploads by name; delete the old preview, and update `Stream Kit.md` and the credit text on
+it from the manifest in the same round.
